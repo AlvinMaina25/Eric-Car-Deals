@@ -52,7 +52,7 @@ The **Status** field on the vehicle form has three values: `available`,
 ## Reviewing seller submissions
 
 Signed-in customers can submit a car from **Sell your car**. These appear in
-Admin → **Vehicles** as *pending*. Approve or reject each one (a rejection can
+Admin → **Vehicles** as _pending_. Approve or reject each one (a rejection can
 carry a note that the seller sees). Only approved listings are public.
 
 ## Customer enquiries
@@ -92,23 +92,23 @@ location, currency and site URL are all in **`src/config/brand.ts`**. This is a
 code change (edit the file and redeploy); there is no settings screen.
 Open items are marked `TODO(client)`:
 
-| Item | Where |
-| --- | --- |
-| Business hours (set: 9am–5pm) | `brand.hours` and `brand.seo.openingHours` |
-| Site domain (canonical URLs, share image, absolute links) | `brand.siteUrl` |
-| Exact map pin | `brand.address.mapQuery` |
-| Tagline approval | `brand.tagline` |
-| About page story, financing process | `src/routes/about.tsx`, `src/routes/financing.tsx` |
+| Item                                                      | Where                                              |
+| --------------------------------------------------------- | -------------------------------------------------- |
+| Business hours (set: 9am–5pm)                             | `brand.hours` and `brand.seo.openingHours`         |
+| Site domain (canonical URLs, share image, absolute links) | `brand.siteUrl`                                    |
+| Exact map pin                                             | `brand.address.mapQuery`                           |
+| Tagline approval                                          | `brand.tagline`                                    |
+| About page story, financing process                       | `src/routes/about.tsx`, `src/routes/financing.tsx` |
 
 ## Identifiers that must keep their names
 
 These contain legacy or technical names that are not shown to customers.
 Renaming them would break existing data or visitors' browsers.
 
-| Identifier | Reason |
-| --- | --- |
+| Identifier                                                           | Reason                                                                |
+| -------------------------------------------------------------------- | --------------------------------------------------------------------- |
 | `auraauto.favorites` (localStorage key, `src/services/favorites.ts`) | Read once to migrate visitors' saved cars to `ericcardeals.favorites` |
-| `vehicle-images` bucket, database tables | Existing data and policies depend on them |
+| `vehicle-images` bucket, database tables                             | Existing data and policies depend on them                             |
 
 ## Alert badges
 

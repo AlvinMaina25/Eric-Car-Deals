@@ -51,7 +51,10 @@ export function readJpegMeta(bytes: Uint8Array): JpegMeta | null {
     if (marker === 0xe1 && dataStart + 14 <= bytes.length) {
       // APP1 "Exif\0\0" + TIFF header
       const isExif =
-        bytes[dataStart] === 0x45 && bytes[dataStart + 1] === 0x78 && bytes[dataStart + 2] === 0x69 && bytes[dataStart + 3] === 0x66;
+        bytes[dataStart] === 0x45 &&
+        bytes[dataStart + 1] === 0x78 &&
+        bytes[dataStart + 2] === 0x69 &&
+        bytes[dataStart + 3] === 0x66;
       if (isExif) {
         const tiff = dataStart + 6;
         const little = bytes[tiff] === 0x49 && bytes[tiff + 1] === 0x49;

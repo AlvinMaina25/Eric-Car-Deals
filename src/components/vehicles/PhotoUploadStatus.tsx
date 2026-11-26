@@ -15,14 +15,25 @@ const STATUS_LABEL: Record<UploadStatus, string> = {
 };
 
 function resultLine(stats: NonNullable<UploadItem["stats"]>): { main: string; note: string } {
-  const { originalBytes, optimizedBytes, savedPercent, outcome, fromHeic, resized, webpUnavailable } = stats;
+  const {
+    originalBytes,
+    optimizedBytes,
+    savedPercent,
+    outcome,
+    fromHeic,
+    resized,
+    webpUnavailable,
+  } = stats;
   const sizes = `${formatBytes(originalBytes)} → ${formatBytes(optimizedBytes)}`;
   const notes: string[] = [];
   if (fromHeic) notes.push("converted from HEIC");
   if (resized) notes.push("resized to 1920px");
 
   if (outcome === "optimized") {
-    const main = savedPercent >= 0 ? `${sizes} · saved ${savedPercent}%` : `${sizes} · converted for compatibility`;
+    const main =
+      savedPercent >= 0
+        ? `${sizes} · saved ${savedPercent}%`
+        : `${sizes} · converted for compatibility`;
     return { main, note: notes.join(", ") };
   }
   const reason =
@@ -31,8 +42,8 @@ function resultLine(stats: NonNullable<UploadItem["stats"]>): { main: string; no
       : webpUnavailable && outcome === "kept-original-not-smaller"
         ? "original kept — this browser can't compress this photo type safely"
         : outcome === "kept-original-not-smaller"
-        ? "original kept — recompressing wouldn't make it meaningfully smaller"
-        : "original kept — recompressing would have reduced quality";
+          ? "original kept — recompressing wouldn't make it meaningfully smaller"
+          : "original kept — recompressing would have reduced quality";
   return { main: `${formatBytes(originalBytes)} · saved 0%`, note: [reason, ...notes].join(", ") };
 }
 
@@ -54,7 +65,9 @@ export function PhotoUploadStatus({
             <div className="flex items-center gap-2">
               {inProgress && <Loader2 className="size-4 shrink-0 animate-spin text-mist" />}
               {item.status === "done" && <CheckCircle2 className="size-4 shrink-0 text-accent" />}
-              {item.status === "error" && <AlertCircle className="size-4 shrink-0 text-destructive" />}
+              {item.status === "error" && (
+                <AlertCircle className="size-4 shrink-0 text-destructive" />
+              )}
               <span className="min-w-0 flex-1 truncate font-medium">{item.name}</span>
               {!inProgress && (
                 <button
@@ -69,7 +82,11 @@ export function PhotoUploadStatus({
             </div>
             {inProgress && (
               <>
-                <Progress value={item.progress} className="mt-2 h-1.5" aria-label={`${item.name} progress`} />
+                <Progress
+                  value={item.progress}
+                  className="mt-2 h-1.5"
+                  aria-label={`${item.name} progress`}
+                />
                 <p className="mt-1 text-xs text-mist">{STATUS_LABEL[item.status]}</p>
               </>
             )}

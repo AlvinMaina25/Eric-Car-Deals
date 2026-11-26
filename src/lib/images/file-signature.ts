@@ -46,7 +46,8 @@ export function detectImageKind(bytes: Uint8Array): DetectedImageKind | null {
   // HEIC/HEIF: ISO-BMFF "ftyp" box at offset 4.
   if (ascii(bytes, 4, 4) === "ftyp") {
     const major = ascii(bytes, 8, 4);
-    const boxSize = ((bytes[0] ?? 0) << 24) | ((bytes[1] ?? 0) << 16) | ((bytes[2] ?? 0) << 8) | (bytes[3] ?? 0);
+    const boxSize =
+      ((bytes[0] ?? 0) << 24) | ((bytes[1] ?? 0) << 16) | ((bytes[2] ?? 0) << 8) | (bytes[3] ?? 0);
     const end = Math.min(bytes.length, boxSize > 16 ? boxSize : 32);
     const compatible: string[] = [];
     for (let i = 16; i + 4 <= end; i += 4) compatible.push(ascii(bytes, i, 4));
@@ -85,7 +86,10 @@ export function readImageSize(
       return { width: w, height: h };
     }
     if (chunk === "VP8 ") {
-      return { width: view.getUint16(26, true) & 0x3fff, height: view.getUint16(28, true) & 0x3fff };
+      return {
+        width: view.getUint16(26, true) & 0x3fff,
+        height: view.getUint16(28, true) & 0x3fff,
+      };
     }
     if (chunk === "VP8L" && bytes[20] === 0x2f) {
       const bits = view.getUint32(21, true);
@@ -105,6 +109,7 @@ export function pngHasEnd(tail: Uint8Array): boolean {
 
 export function webpIsComplete(head: Uint8Array, fileSize: number): boolean {
   if (head.length < 8) return false;
-  const declared = new DataView(head.buffer, head.byteOffset, head.byteLength).getUint32(4, true) + 8;
+  const declared =
+    new DataView(head.buffer, head.byteOffset, head.byteLength).getUint32(4, true) + 8;
   return declared <= fileSize;
 }

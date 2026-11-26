@@ -33,7 +33,8 @@ export async function uploadVehicleImage(
 
 /** Storage object path for a public URL of this bucket, or null for any other URL (demo images, external links). */
 export function storagePathFromPublicUrl(url: string): string | null {
-  const probe = supabase.storage.from(VEHICLE_IMAGES_BUCKET).getPublicUrl("__probe__").data.publicUrl;
+  const probe = supabase.storage.from(VEHICLE_IMAGES_BUCKET).getPublicUrl("__probe__")
+    .data.publicUrl;
   const prefix = probe.slice(0, probe.length - "__probe__".length);
   if (!url.startsWith(prefix)) return null;
   const path = decodeURIComponent(url.slice(prefix.length).split("?")[0] ?? "");
@@ -66,7 +67,9 @@ export async function removeUnreferencedVehicleImages(urls: string[]): Promise<v
       .select("image_url")
       .in("image_url", candidates);
     if (error) return; // can't prove it is unused → leave the file alone
-    const stillUsed = new Set(((data ?? []) as { image_url: string }[]).map((row) => row.image_url));
+    const stillUsed = new Set(
+      ((data ?? []) as { image_url: string }[]).map((row) => row.image_url),
+    );
 
     const paths = candidates
       .filter((url) => !stillUsed.has(url))

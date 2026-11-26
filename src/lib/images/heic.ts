@@ -35,7 +35,11 @@ async function convert(file: Blob): Promise<Blob> {
     throw new HeicDecodeError("load", "The HEIC converter could not be loaded.");
   }
   try {
-    const out = await heic2any({ blob: file, toType: "image/jpeg", quality: HEIC_INTERMEDIATE_QUALITY });
+    const out = await heic2any({
+      blob: file,
+      toType: "image/jpeg",
+      quality: HEIC_INTERMEDIATE_QUALITY,
+    });
     const blob = Array.isArray(out) ? out[0] : out; // multi-image HEIC: first image
     if (!blob || blob.size === 0) throw new Error("empty result");
     return blob;

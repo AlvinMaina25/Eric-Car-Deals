@@ -56,13 +56,23 @@ export function compareImages(
       const y0 = j * BLOCK;
       const x1 = Math.min(width, x0 + BLOCK);
       const y1 = Math.min(height, y0 + BLOCK);
-      let sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0, count = 0;
+      let sx = 0,
+        sy = 0,
+        sxx = 0,
+        syy = 0,
+        sxy = 0,
+        count = 0;
       for (let y = y0; y < y1; y++) {
         let p = (y * width + x0) * 4;
         for (let x = x0; x < x1; x++, p += 4) {
           const a = 0.299 * reference[p]! + 0.587 * reference[p + 1]! + 0.114 * reference[p + 2]!;
           const b = 0.299 * candidate[p]! + 0.587 * candidate[p + 1]! + 0.114 * candidate[p + 2]!;
-          sx += a; sy += b; sxx += a * a; syy += b * b; sxy += a * b; count++;
+          sx += a;
+          sy += b;
+          sxx += a * a;
+          syy += b * b;
+          sxy += a * b;
+          count++;
         }
       }
       const mx = sx / count;
@@ -70,7 +80,8 @@ export function compareImages(
       const vx = sxx / count - mx * mx;
       const vy = syy / count - my * my;
       const cov = sxy / count - mx * my;
-      scores[n++] = ((2 * mx * my + C1) * (2 * cov + C2)) / ((mx * mx + my * my + C1) * (vx + vy + C2));
+      scores[n++] =
+        ((2 * mx * my + C1) * (2 * cov + C2)) / ((mx * mx + my * my + C1) * (vx + vy + C2));
     }
   }
 
@@ -80,13 +91,27 @@ export function compareImages(
   const p5 = sorted[Math.min(n - 1, Math.floor(n * 0.05))]!;
 
   let abs = 0;
-  let rA = 0, gA = 0, bA = 0, rB = 0, gB = 0, bB = 0;
+  let rA = 0,
+    gA = 0,
+    bA = 0,
+    rB = 0,
+    gB = 0,
+    bB = 0;
   const pixels = width * height;
   for (let p = 0; p < pixels * 4; p += 4) {
-    const r1 = reference[p]!, g1 = reference[p + 1]!, b1 = reference[p + 2]!;
-    const r2 = candidate[p]!, g2 = candidate[p + 1]!, b2 = candidate[p + 2]!;
+    const r1 = reference[p]!,
+      g1 = reference[p + 1]!,
+      b1 = reference[p + 2]!;
+    const r2 = candidate[p]!,
+      g2 = candidate[p + 1]!,
+      b2 = candidate[p + 2]!;
     abs += Math.abs(r1 - r2) + Math.abs(g1 - g2) + Math.abs(b1 - b2);
-    rA += r1; gA += g1; bA += b1; rB += r2; gB += g2; bB += b2;
+    rA += r1;
+    gA += g1;
+    bA += b1;
+    rB += r2;
+    gB += g2;
+    bB += b2;
   }
 
   return {

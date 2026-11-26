@@ -32,7 +32,13 @@ export const Route = createFileRoute("/contact")({
 
 function Contact() {
   const queryClient = useQueryClient();
-  const [form, setForm] = useState({ name: "", email: "", topic: "A listing", message: "", website: "" });
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    topic: "A listing",
+    message: "",
+    website: "",
+  });
 
   const mutation = useMutation({
     mutationFn: () =>
@@ -91,7 +97,7 @@ function Contact() {
             value={form.website}
             onChange={(e) => setForm({ ...form, website: e.target.value })}
           />
-          
+
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <div>
               <label className="label-xs mb-1.5" htmlFor="c-name">

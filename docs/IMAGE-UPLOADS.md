@@ -4,7 +4,7 @@ Every photo goes through one pipeline before it reaches Supabase Storage
 (`src/lib/images/`, used by `VehicleForm` → admin new/edit and `/sell`).
 
 1. **Validate** (`validate.ts`) — max 5 MB original; JPEG, PNG, WebP, HEIC/HEIF. The file's
-   *bytes* decide (`file-signature.ts`), not its name or MIME type; truncated files and
+   _bytes_ decide (`file-signature.ts`), not its name or MIME type; truncated files and
    absurd pixel counts are rejected with a message listing the accepted formats.
 2. **HEIC** (`heic.ts`) — `heic2any` is imported lazily, only when a HEIC/HEIF file is chosen,
    and produces a q0.95 JPEG intermediate. Failure → "re-save as JPEG" message.
@@ -12,7 +12,7 @@ Every photo goes through one pipeline before it reaches Supabase Storage
    fallback) — EXIF orientation applied, longest side capped at 1920 px (never upscaled),
    WebP at q0.85. The result is decoded again and **measured** against the resized source
    (`quality.ts`: block SSIM mean + worst-5%, mean error, colour shift). If it misses the
-   thresholds, quality is *raised* (0.90, 0.95) — never lowered. If the result is not at least
+   thresholds, quality is _raised_ (0.90, 0.95) — never lowered. If the result is not at least
    10 % smaller, or quality can't be confirmed, the original file is uploaded unchanged.
    Already-compressed small JPEG/WebP (≤ 1 bit/pixel, within 1920 px) are skipped.
    Transparent images keep their alpha channel (never flattened onto a background).

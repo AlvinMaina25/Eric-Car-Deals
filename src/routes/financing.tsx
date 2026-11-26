@@ -151,7 +151,9 @@ function Financing() {
                 {formatPrice(totalRepayable)}
               </p>
               <p className="mt-2 text-xs text-mist">
-                Based on a minimum {DEFAULT_DEPOSIT_PCT}% deposit and {DEFAULT_MONTHLY_INTEREST_PCT}% flat interest per month. Estimate only, not an offer of finance. Actual terms may differ.
+                Based on a minimum {DEFAULT_DEPOSIT_PCT}% deposit and {DEFAULT_MONTHLY_INTEREST_PCT}
+                % flat interest per month. Estimate only, not an offer of finance. Actual terms may
+                differ.
               </p>
             </div>
             <Link to="/contact" className="btn-accent">

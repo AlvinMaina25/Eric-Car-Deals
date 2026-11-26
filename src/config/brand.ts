@@ -168,9 +168,7 @@ export function canonicalLinks(path: string): { rel: "canonical"; href: string }
  * real domain exists (they must be absolute URLs).
  */
 export type MetaTag =
-  | { title: string }
-  | { name: string; content: string }
-  | { property: string; content: string };
+  { title: string } | { name: string; content: string } | { property: string; content: string };
 
 export function pageMeta(opts: { title: string; description: string; path?: string }): MetaTag[] {
   const { title, description, path } = opts;

@@ -4,7 +4,11 @@ import { type InputHTMLAttributes, type ReactNode, useEffect, useRef, useState }
 import { PhotoUploadStatus } from "@/components/vehicles/PhotoUploadStatus";
 import { normalizeBrand } from "@/lib/brands";
 import { useImageUploads } from "@/hooks/useImageUploads";
-import { ACCEPTED_FORMATS_TEXT, IMAGE_ACCEPT_ATTRIBUTE, MAX_ORIGINAL_BYTES } from "@/lib/images/validate";
+import {
+  ACCEPTED_FORMATS_TEXT,
+  IMAGE_ACCEPT_ATTRIBUTE,
+  MAX_ORIGINAL_BYTES,
+} from "@/lib/images/validate";
 import type { BodyStyle, FuelType, Transmission, Vehicle, VehicleStatus } from "@/data/types";
 
 export interface VehicleFormValues {
@@ -157,7 +161,9 @@ export function VehicleForm({
     startUploads,
     dismiss: dismissUpload,
     discardUploaded,
-  } = useImageUploads((urls) => setForm((current) => ({ ...current, images: [...current.images, ...urls] })));
+  } = useImageUploads((urls) =>
+    setForm((current) => ({ ...current, images: [...current.images, ...urls] })),
+  );
 
   const removeImage = (src: string) => {
     setForm((current) => ({ ...current, images: current.images.filter((img) => img !== src) }));
@@ -178,7 +184,9 @@ export function VehicleForm({
       const candidates = files.slice(0, remainingSlots);
       const skippedForCount = files.length - candidates.length;
       if (skippedForCount > 0) {
-        setUploadError(`${skippedForCount} file(s) skipped — ${MAX_IMAGES_PER_LISTING} photo max per listing.`);
+        setUploadError(
+          `${skippedForCount} file(s) skipped — ${MAX_IMAGES_PER_LISTING} photo max per listing.`,
+        );
       }
       // Format/size/corruption checks happen per file inside the upload pipeline and are shown per file.
       void startUploads(candidates);

@@ -42,9 +42,7 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
           <h3 className="truncate font-heading font-semibold">
             {vehicle.year} {vehicle.make} {vehicle.model}
           </h3>
-          <p className="truncate text-sm text-mist">
-            {vehicle.engine}
-          </p>
+          <p className="truncate text-sm text-mist">{vehicle.engine}</p>
         </div>
         <span className="shrink-0 text-xs text-mist">{formatMileage(vehicle.mileage)}</span>
       </div>

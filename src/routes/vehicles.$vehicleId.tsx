@@ -174,9 +174,7 @@ function VehicleDetail() {
             <div className="glass rounded-3xl p-6 shadow-glass">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="label-xs">
-                    {vehicle.year}
-                  </p>
+                  <p className="label-xs">{vehicle.year}</p>
                   <h1 className="mt-1 font-heading text-2xl font-bold">
                     {vehicle.make} {vehicle.model}
                   </h1>

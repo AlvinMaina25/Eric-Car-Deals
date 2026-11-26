@@ -3,7 +3,15 @@ import { MapPin, MessageCircle, Phone } from "lucide-react";
 
 import interiorImage from "@/assets/car-interior.jpg";
 import { PageIntro, PublicLayout } from "@/components/layout/PublicLayout";
-import { brand, brandPhones, directionsUrl, telLink, whatsappLink, pageMeta, canonicalLinks } from "@/config/brand";
+import {
+  brand,
+  brandPhones,
+  directionsUrl,
+  telLink,
+  whatsappLink,
+  pageMeta,
+  canonicalLinks,
+} from "@/config/brand";
 
 export const Route = createFileRoute("/about")({
   head: () => ({

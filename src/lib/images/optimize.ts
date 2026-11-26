@@ -78,7 +78,11 @@ function workersUsable(): boolean {
   );
 }
 
-function runInWorker(input: CoreInput, signal: AbortSignal | undefined, onStage: (s: OptimizeStage, f: number) => void) {
+function runInWorker(
+  input: CoreInput,
+  signal: AbortSignal | undefined,
+  onStage: (s: OptimizeStage, f: number) => void,
+) {
   return new Promise<CoreResult>((resolve, reject) => {
     const worker = new Worker(new URL("./optimize.worker.ts", import.meta.url), { type: "module" });
     const finish = (fn: () => void) => {
@@ -93,12 +97,17 @@ function runInWorker(input: CoreInput, signal: AbortSignal | undefined, onStage:
       const msg = event.data;
       if (msg.type === "progress") onStage(msg.stage as OptimizeStage, msg.fraction);
       else if (msg.type === "done") finish(() => resolve(msg.result));
-      else finish(() => reject(new ImageOptimizeError(msg.code as ImageOptimizeError["code"], msg.message)));
+      else
+        finish(() =>
+          reject(new ImageOptimizeError(msg.code as ImageOptimizeError["code"], msg.message)),
+        );
     };
     // Script failed to load/run (CSP, old browser, …): treated as "workers unavailable".
     worker.onerror = (event) => {
       event.preventDefault();
-      finish(() => reject(new ImageOptimizeError("unsupported-environment", "Worker failed to start.")));
+      finish(() =>
+        reject(new ImageOptimizeError("unsupported-environment", "Worker failed to start.")),
+      );
     };
     worker.postMessage(input);
   });
@@ -119,7 +128,10 @@ async function optimize(input: CoreInput, opts: PrepareOptions): Promise<CoreRes
   return optimizeImageCore(input, onStage);
 }
 
-export async function prepareImageForUpload(file: File, opts: PrepareOptions = {}): Promise<PreparedImage> {
+export async function prepareImageForUpload(
+  file: File,
+  opts: PrepareOptions = {},
+): Promise<PreparedImage> {
   const name = file.name || "This file";
   opts.onProgress?.("validating", 0);
 
@@ -163,12 +175,19 @@ export async function prepareImageForUpload(file: File, opts: PrepareOptions = {
           : corruptMessage(name),
       );
     }
-    throw new ImagePrepareError("processing", `“${name}” could not be processed. Please try again, or use a different photo.`);
+    throw new ImagePrepareError(
+      "processing",
+      `“${name}” could not be processed. Please try again, or use a different photo.`,
+    );
   }
 
-  const extension = result.mime === "image/webp" ? "webp" : result.mime === "image/png" ? "png" : "jpg";
+  const extension =
+    result.mime === "image/webp" ? "webp" : result.mime === "image/png" ? "png" : "jpg";
   return {
-    blob: result.blob.type === result.mime ? result.blob : result.blob.slice(0, result.blob.size, result.mime),
+    blob:
+      result.blob.type === result.mime
+        ? result.blob
+        : result.blob.slice(0, result.blob.size, result.mime),
     contentType: result.mime,
     extension,
     originalBytes: file.size,

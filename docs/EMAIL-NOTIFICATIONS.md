@@ -10,6 +10,7 @@ Flow: form → `inquiries` insert → database trigger → Edge Function
 `notify-inquiry` → Resend → business inbox (Reply-To = the customer).
 
 ## One-time setup
+
 1. Create a Resend account (use the business Gmail while there is no domain).
 2. `supabase functions deploy notify-inquiry`
 3. Set secrets:
@@ -20,9 +21,11 @@ Flow: form → `inquiries` insert → database trigger → Edge Function
 5. Test: send a Contact form message and check the inbox (and spam).
 
 ## When the real domain exists
+
 Verify it in Resend (add the SPF + DKIM DNS records), then change `NOTIFY_FROM` to
 e.g. `Eric Car Deals <noreply@yourdomain.co.ke>`. Without a verified domain Resend
 only delivers to the account owner's own email.
 
 ## Spam
+
 Both forms have a hidden honeypot field; submissions that fill it are silently dropped.

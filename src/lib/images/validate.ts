@@ -5,7 +5,13 @@
  * valid header) are caught later, by the optimiser, and reported with the same wording.
  */
 
-import { detectImageKind, pngHasEnd, readImageSize, webpIsComplete, type DetectedImageKind } from "./file-signature";
+import {
+  detectImageKind,
+  pngHasEnd,
+  readImageSize,
+  webpIsComplete,
+  type DetectedImageKind,
+} from "./file-signature";
 import { jpegIsComplete, readJpegMeta } from "./jpeg-meta";
 
 export const MAX_ORIGINAL_BYTES = 5 * 1024 * 1024; // 5 MB — unchanged from the previous limit
@@ -36,8 +42,7 @@ const ALLOWED_MIME = new Set([
 const ALLOWED_EXT = new Set(["jpg", "jpeg", "jpe", "png", "webp", "heic", "heif"]);
 
 export type ValidationResult =
-  | { ok: true; kind: DetectedImageKind }
-  | { ok: false; message: string };
+  { ok: true; kind: DetectedImageKind } | { ok: false; message: string };
 
 function extensionOf(name: string): string {
   const dot = name.lastIndexOf(".");
@@ -81,7 +86,8 @@ export async function validateImageFile(file: File): Promise<ValidationResult> {
     return unsupported("could not be read.");
   }
   const kind = detectImageKind(head);
-  if (!kind) return unsupported("is not a valid image of a supported type, or the file is corrupt.");
+  if (!kind)
+    return unsupported("is not a valid image of a supported type, or the file is corrupt.");
 
   const jpeg = kind === "jpeg" ? readJpegMeta(head) : null;
   if (kind === "jpeg" && !jpeg) return unsupported("looks like a corrupt or incomplete JPEG.");
@@ -90,10 +96,12 @@ export async function validateImageFile(file: File): Promise<ValidationResult> {
   try {
     if (kind === "jpeg" && jpeg) {
       const whole = new Uint8Array(await file.arrayBuffer()); // <= 5 MB, checked above
-      if (!jpegIsComplete(whole, jpeg.scanStart)) return unsupported("is incomplete or corrupt (the file ends too early).");
+      if (!jpegIsComplete(whole, jpeg.scanStart))
+        return unsupported("is incomplete or corrupt (the file ends too early).");
     } else if (kind === "png") {
       const tail = new Uint8Array(await file.slice(Math.max(0, file.size - 2048)).arrayBuffer());
-      if (!pngHasEnd(tail)) return unsupported("is incomplete or corrupt (the file ends too early).");
+      if (!pngHasEnd(tail))
+        return unsupported("is incomplete or corrupt (the file ends too early).");
     } else if (kind === "webp" && !webpIsComplete(head, file.size)) {
       return unsupported("is incomplete or corrupt (the file ends too early).");
     }

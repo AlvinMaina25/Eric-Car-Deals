@@ -119,7 +119,10 @@ type Ctx2D = OffscreenCanvasRenderingContext2D | CanvasRenderingContext2D;
 function makeCanvas(width: number, height: number): AnyCanvas {
   if (typeof OffscreenCanvas !== "undefined") return new OffscreenCanvas(width, height);
   if (typeof document === "undefined") {
-    throw new ImageOptimizeError("unsupported-environment", "No canvas available in this environment.");
+    throw new ImageOptimizeError(
+      "unsupported-environment",
+      "No canvas available in this environment.",
+    );
   }
   const canvas = document.createElement("canvas");
   canvas.width = width;
@@ -161,14 +164,29 @@ export function applyOrientation(bitmap: ImageBitmap, orientation: number): AnyC
   const canvas = makeCanvas(swap ? height : width, swap ? width : height);
   const ctx = context(canvas);
   switch (orientation) {
-    case 2: ctx.transform(-1, 0, 0, 1, width, 0); break;
-    case 3: ctx.transform(-1, 0, 0, -1, width, height); break;
-    case 4: ctx.transform(1, 0, 0, -1, 0, height); break;
-    case 5: ctx.transform(0, 1, 1, 0, 0, 0); break;
-    case 6: ctx.transform(0, 1, -1, 0, height, 0); break;
-    case 7: ctx.transform(0, -1, -1, 0, height, width); break;
-    case 8: ctx.transform(0, -1, 1, 0, 0, width); break;
-    default: break;
+    case 2:
+      ctx.transform(-1, 0, 0, 1, width, 0);
+      break;
+    case 3:
+      ctx.transform(-1, 0, 0, -1, width, height);
+      break;
+    case 4:
+      ctx.transform(1, 0, 0, -1, 0, height);
+      break;
+    case 5:
+      ctx.transform(0, 1, 1, 0, 0, 0);
+      break;
+    case 6:
+      ctx.transform(0, 1, -1, 0, height, 0);
+      break;
+    case 7:
+      ctx.transform(0, -1, -1, 0, height, width);
+      break;
+    case 8:
+      ctx.transform(0, -1, 1, 0, 0, width);
+      break;
+    default:
+      break;
   }
   ctx.drawImage(bitmap, 0, 0);
   return canvas;
@@ -282,7 +300,11 @@ function hasTransparency(data: Uint8ClampedArray): boolean {
 }
 
 /** Decodes an encoded candidate back to pixels so it can be compared with the reference. */
-async function candidatePixels(blob: Blob, width: number, height: number): Promise<Uint8ClampedArray> {
+async function candidatePixels(
+  blob: Blob,
+  width: number,
+  height: number,
+): Promise<Uint8ClampedArray> {
   const decoded = await decode(blob, "webp");
   try {
     if (decoded.width !== width || decoded.height !== height) {
@@ -301,7 +323,10 @@ async function candidatePixels(blob: Blob, width: number, height: number): Promi
 
 /* ───────────────────────────────── pipeline ────────────────────────────── */
 
-export async function optimizeImageCore(input: CoreInput, onProgress: Progress = () => {}): Promise<CoreResult> {
+export async function optimizeImageCore(
+  input: CoreInput,
+  onProgress: Progress = () => {},
+): Promise<CoreResult> {
   const { blob, kind, isIntermediate } = input;
   onProgress("decoding", 0);
   const decoded = await decode(blob, kind);
@@ -322,7 +347,12 @@ export async function optimizeImageCore(input: CoreInput, onProgress: Progress =
   const keepOriginal = (outcome: OptimizeOutcome, extra: Partial<CoreResult> = {}): CoreResult => ({
     ...baseResult,
     blob,
-    mime: blob.type === "image/png" ? "image/png" : blob.type === "image/webp" ? "image/webp" : "image/jpeg",
+    mime:
+      blob.type === "image/png"
+        ? "image/png"
+        : blob.type === "image/webp"
+          ? "image/webp"
+          : "image/jpeg",
     outcome,
     ...extra,
   });
@@ -353,7 +383,9 @@ export async function optimizeImageCore(input: CoreInput, onProgress: Progress =
 
     // Backgrounds used to compare transparent images (worst case of both must pass).
     const backgrounds = hasAlpha ? [255, 0] : [null];
-    const references = backgrounds.map((bg) => (bg === null ? refData : compositeOnto(refData, bg)));
+    const references = backgrounds.map((bg) =>
+      bg === null ? refData : compositeOnto(refData, bg),
+    );
 
     const measure = async (candidate: Blob) => {
       const pixels = await candidatePixels(candidate, width, height);
@@ -378,7 +410,13 @@ export async function optimizeImageCore(input: CoreInput, onProgress: Progress =
 
     let attempts = 0;
     let webpUnavailable = false;
-    let best: { blob: Blob; mime: CoreResult["mime"]; quality: number; report: QualityReport; pass: boolean } | null = null;
+    let best: {
+      blob: Blob;
+      mime: CoreResult["mime"];
+      quality: number;
+      report: QualityReport;
+      pass: boolean;
+    } | null = null;
 
     for (let i = 0; i < WEBP_QUALITY_STEPS.length; i++) {
       const quality = WEBP_QUALITY_STEPS[i]!;
@@ -409,7 +447,13 @@ export async function optimizeImageCore(input: CoreInput, onProgress: Progress =
         if (isUsable(candidate)) {
           onProgress("verifying", 0.8);
           const { report, pass } = await measure(candidate);
-          best = { blob: candidate, mime: "image/jpeg", quality: JPEG_FALLBACK_QUALITY, report, pass };
+          best = {
+            blob: candidate,
+            mime: "image/jpeg",
+            quality: JPEG_FALLBACK_QUALITY,
+            report,
+            pass,
+          };
         }
       }
     }

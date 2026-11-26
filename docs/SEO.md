@@ -3,12 +3,12 @@
 All values live in `src/config/brand.ts`. Until they are filled in, the site stays safe: it simply omits
 anything that needs the missing value.
 
-| Item | Where | What happens until it is set |
-| --- | --- | --- |
-| Domain — `TODO(client)` | `brand.siteUrl`, e.g. `"https://<client-domain>"` (https only; a path is ignored) | No canonical links, `og:url`/`og:image`, JSON-LD `url`/`logo`/`image`, or `Sitemap:` line in `robots.txt`. `/sitemap.xml` answers 404. |
-| Telephone — `TODO(client)` | Confirm `brand.phones.primary`, then set `brand.seo.publishTelephone` to `true` | JSON-LD has no `telephone`. |
-| Opening hours — set (9am–5pm) | `brand.hours` (shown in the footer and contact page) **and** `brand.seo.openingHours`, e.g. `["Mo-Sa 08:00-18:00"]` | JSON-LD has no `openingHours`. |
-| Tagline — `TODO(client)` | `brand.tagline` | Proposal text stays in use. |
+| Item                          | Where                                                                                                               | What happens until it is set                                                                                                           |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Domain — `TODO(client)`       | `brand.siteUrl`, e.g. `"https://<client-domain>"` (https only; a path is ignored)                                   | No canonical links, `og:url`/`og:image`, JSON-LD `url`/`logo`/`image`, or `Sitemap:` line in `robots.txt`. `/sitemap.xml` answers 404. |
+| Telephone — `TODO(client)`    | Confirm `brand.phones.primary`, then set `brand.seo.publishTelephone` to `true`                                     | JSON-LD has no `telephone`.                                                                                                            |
+| Opening hours — set (9am–5pm) | `brand.hours` (shown in the footer and contact page) **and** `brand.seo.openingHours`, e.g. `["Mo-Sa 08:00-18:00"]` | JSON-LD has no `openingHours`.                                                                                                         |
+| Tagline — `TODO(client)`      | `brand.tagline`                                                                                                     | Proposal text stays in use.                                                                                                            |
 
 ## Before publishing
 

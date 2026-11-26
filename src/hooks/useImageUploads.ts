@@ -17,11 +17,19 @@ import {
 /** Two photos at a time: enough to overlap upload with compression, light enough for phones. */
 const CONCURRENCY = 2;
 
-export type UploadStatus = "queued" | "checking" | "converting" | "compressing" | "uploading" | "done" | "error";
+export type UploadStatus =
+  "queued" | "checking" | "converting" | "compressing" | "uploading" | "done" | "error";
 
 export type UploadStats = Pick<
   PreparedImage,
-  "originalBytes" | "optimizedBytes" | "savedPercent" | "outcome" | "fromHeic" | "resized" | "hasAlpha" | "webpUnavailable"
+  | "originalBytes"
+  | "optimizedBytes"
+  | "savedPercent"
+  | "outcome"
+  | "fromHeic"
+  | "resized"
+  | "hasAlpha"
+  | "webpUnavailable"
 >;
 
 export interface UploadItem {
@@ -44,7 +52,12 @@ const STAGE_STATUS: Record<PrepareStage, UploadStatus> = {
 };
 
 function uploadErrorMessage(name: string, error: unknown): string {
-  const raw = error instanceof Error ? error.message : typeof error === "object" && error && "message" in error ? String((error as { message: unknown }).message) : "";
+  const raw =
+    error instanceof Error
+      ? error.message
+      : typeof error === "object" && error && "message" in error
+        ? String((error as { message: unknown }).message)
+        : "";
   if (/row-level security|not authorized|permission|403/i.test(raw)) {
     return `“${name}” could not be uploaded — your account doesn't have permission to upload photos.`;
   }
@@ -92,7 +105,13 @@ export function useImageUploads(onUploaded: (urls: string[]) => void) {
       try {
         const { data: auth, error: authError } = await supabase.auth.getUser();
         if (authError || !auth.user) {
-          setItems(batch.map((item) => ({ ...item, status: "error", error: "Please sign in to upload photos." })));
+          setItems(
+            batch.map((item) => ({
+              ...item,
+              status: "error",
+              error: "Please sign in to upload photos.",
+            })),
+          );
           return;
         }
         const userId = auth.user.id;
@@ -106,7 +125,12 @@ export function useImageUploads(onUploaded: (urls: string[]) => void) {
               onProgress: (stage, fraction) =>
                 patch(item.id, {
                   status: STAGE_STATUS[stage],
-                  progress: stage === "validating" ? 2 : stage === "converting-heic" ? 8 : Math.round(12 + fraction * 78),
+                  progress:
+                    stage === "validating"
+                      ? 2
+                      : stage === "converting-heic"
+                        ? 8
+                        : Math.round(12 + fraction * 78),
                 }),
             });
             if (signal.aborted) return null;
@@ -143,7 +167,10 @@ export function useImageUploads(onUploaded: (urls: string[]) => void) {
             patch(item.id, {
               status: "error",
               progress: 0,
-              error: error instanceof ImagePrepareError ? error.message : uploadErrorMessage(item.name, error),
+              error:
+                error instanceof ImagePrepareError
+                  ? error.message
+                  : uploadErrorMessage(item.name, error),
             });
             return null;
           }
@@ -160,7 +187,10 @@ export function useImageUploads(onUploaded: (urls: string[]) => void) {
     [patch],
   );
 
-  const dismiss = useCallback((id: string) => setItems((current) => current.filter((item) => item.id !== id)), []);
+  const dismiss = useCallback(
+    (id: string) => setItems((current) => current.filter((item) => item.id !== id)),
+    [],
+  );
 
   /** Call when a photo uploaded in this session is removed from the form before saving. */
   const discardUploaded = useCallback((url: string) => {
